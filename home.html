@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sewmini Fernando - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* General Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dark-bg: #0d1117; 
+            --primary-color: #2f6aa8; 
+            --text-light: #e6e6e6; 
+            --text-fade: #4b82cb; 
+            --text-highlight: #ffffff; 
+            --link-hover: #ffffff;
+            --section-bg-darker: #161b22; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        /* --- Header and Navigation --- */
+        .header {
+            background-color: transparent; 
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            width: 90%;
+            padding: 15px 30px; 
+            
+            /* Rounded Navbar Style */
+            background-color: rgba(27, 39, 57, 0.95);
+            border-radius: 30px; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(47, 106, 168, 0.1);
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-fade);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            font-size: 16px;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .download-cv {
+            border: 1px solid var(--text-light);
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .download-cv:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            padding: 150px 50px 100px;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            overflow: hidden;
+
+            /* **EDIT: Absolute File Path for Background** */
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url("file:///C:/Users/Administrator/Desktop/Protfolio/download%20(5).jpg") no-repeat center center/cover;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        .greeting {
+            font-size: 18px;
+            color: var(--text-fade);
+            line-height: 1.2;
+        }
+
+        /* Gradient text for “WELCOME TO MY PORTFOLIO” */
+        .hero-content h1 {
+            font-size: 52px;
+            margin: 10px 0 20px;
+            line-height: 1.1;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, #00c6ff, #0072ff, #0047ab);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .intro-text {
+            color: var(--text-light);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        .contact-now {
+            background-color: var(--primary-color);
+            color: var(--text-highlight);
+            border: none;
+            font-size: 14px;
+        }
+
+        .contact-now:hover {
+            background-color: var(--text-highlight);
+            color: var(--dark-bg);
+        }
+
+        /* --- About Me Section --- */
+        .about-section {
+            padding: 80px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            
+            /* **EDIT: Absolute File Path for Background** */
+            background: 
+                linear-gradient(to bottom, rgba(13, 17, 23, 0.85), rgba(13, 17, 23, 0.85)),
+                url("file:///C:/Users/Administrator/Desktop/Protfolio/download%20(5).jpg") no-repeat center center/cover;
+            min-height: 700px;
+        }
+        
+        .about-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            box-shadow: inset 0 0 50px rgba(47, 106, 168, 0.1); 
+            z-index: -1;
+            border-radius: 8px;
+        }
+
+
+        .about-header-container {
+            background-color: #21262d;
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 8px;
+            margin-bottom: 60px;
+        }
+
+        .about-title {
+            font-size: 36px;
+            color: var(--text-highlight);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .about-subtitle {
+            font-size: 16px;
+            color: var(--primary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .about-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .text-content {
+            flex: 2;
+        }
+
+        .text-content p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .image-content {
+            flex: 1;
+            text-align: center;
+        }
+
+        .image-content img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 25px rgba(47, 106, 168, 0.8);
+        }
+
+        /* --- Skills Section Styles --- */
+        .skills-section {
+            background-color: var(--section-bg-darker); 
+            padding: 80px 50px;
+            text-align: center;
+        }
+
+        .skills-title {
+            font-size: 36px;
+            color: var(--text-highlight);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .skills-subtitle {
+            font-size: 16px;
+            color: var(--primary-color);
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .skill-category {
+            background-color: #21262d;
+            padding: 30px;
+            border-radius: 10px;
+            border: 1px solid rgba(47, 106, 168, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(47, 106, 168, 0.2);
+        }
+
+        .skill-category h3 {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(47, 106, 168, 0.5);
+            padding-bottom: 10px;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category ul li {
+            padding: 8px 0;
+            color: var(--text-light);
+            font-size: 16px;
+        }
+
+        .skill-category ul li strong {
+            color: var(--text-highlight);
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">Engineer | Data Enthusiast | AE/ML Explorer</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+            </ul>
+            <a href="Sewmini_Fernando_CV.pdf" class="btn download-cv" download>Download CV</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <p class="greeting">Engineer,</p>
+                <p class="greeting">Data Enthusiast</p>
+                <p class="greeting">Business Analyst</p>
+                <p class="greeting">AI/ML Explorer</p>
+                <h1>WELCOME TO <br> MY PORTFOLIO</h1>
+                <p class="intro-text">
+                    I’m **Sewmini Fernando**, a motivated and detail-oriented Business Analyst with a passion for engineering, data, and technology. 
+                    I enjoy connecting technical ideas with real-world solutions and thrive in environments that challenge me to think analytically and creatively. 
+                    Known for my adaptability, teamwork, and strong communication, I’m driven to grow in fields like AI, machine learning, and project management, 
+                    while continuously learning and evolving in the tech world.
+                </p>
+                <a href="Contact.html" class="btn contact-now">Contact Now</a>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="about-header-container">
+                <h2 class="about-title">ABOUT ME</h2>
+                <p class="about-subtitle">Engineer | Data Enthusiast | AI/ML Explorer</p>
+            </div>
+
+            <div class="about-content">
+                <div class="text-content">
+                    <p>
+                        Hi, I'm **Sewmini Fernando**, an energetic and passionate individual with a growing career in engineering, data, and technology. I currently work
+                        as a Business Analyst. I'm deeply fascinated by how intelligent systems and data-driven solutions can transform industries and improve
+                        everyday life.
+                    </p>
+                    <p>
+                        With a strong foundation in information and communication engineering, I've developed a blend of technical knowledge and
+                        analytical thinking that helps me bridge the gap between technology and business strategy. My journey has also shaped me into a strong
+                        communicator and team player, fueled by curiosity and a constant drive to learn.
+                    </p>
+                    <p>
+                        I'm someone who enjoys tackling challenges, understanding problems
+                        from multiple perspectives, and creating innovative and impactful solutions.
+                        Beyond the technical side, I'm known for my positive attitude,
+                        adaptability, and leadership mindset qualities that keep me focused and
+                        responsible for every project I take on.
+                    </p>
+                    <p>
+                        Outside of work and studies, I love exploring creative ideas,
+                        collaborating with others, and contributing to initiatives that inspire
+                        growth and innovation. I'm excited about where technology is heading
+                        especially in AI, machine learning, and data science and I'm eager to
+                        keep learning, evolving, and making an impact along the way.
+                    </p>
+                </div>
+                <div class="image-content">
+                    <img src="sewmini.jpg" alt="Sewmini Fernando Profile Picture">
+                </div>
+            </div>
+        </section>
+
+        ---
+
+        <section id="skills" class="skills-section">
+            <h2 class="skills-title">TECHNICAL SKILLS</h2>
+            <p class="skills-subtitle">Tools, Technologies, and Expertise</p>
+
+            <div class="skills-grid">
+                
+                <div class="skill-category">
+                    <h3>Data Analysis & BI</h3>
+                    <ul>
+                        <li>**Advanced:** SQL, Microsoft Excel, Power BI, Python (Pandas/NumPy)</li>
+                        <li>**Intermediate:** Tableau, Data Modeling, Statistical Analysis</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Programming & AI/ML</h3>
+                    <ul>
+                        <li>**Languages:** Python, JavaScript, HTML, CSS</li>
+                        <li>**Frameworks:** Scikit-learn, TensorFlow, Keras</li>
+                        <li>**Concepts:** Regression, Classification, NLP Basics</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Business & Communication</h3>
+                    <ul>
+                        <li>**Methodologies:** Agile/Scrum, Requirement Elicitation (BRDs)</li>
+                        <li>**Tools:** JIRA, Confluence, Microsoft Project</li>
+                        <li>**Soft Skills:** Client Management, Technical Documentation</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+        
+        <section id="projects" style="padding: 100px; text-align: center; background-color: var(--dark-bg);">
+            <h2 style="color: var(--text-highlight);">Projects Section Coming Soon...</h2>
+        </section>
+        <section id="experience" style="padding: 100px; text-align: center; background-color: var(--section-bg-darker);">
+            <h2 style="color: var(--text-highlight);">Experience Section Coming Soon...</h2>
+        </section>
+        
+        <footer style="padding: 20px; text-align: center; font-size: 14px; color: var(--text-fade); background-color: #080a0e;">
+            <p>&copy; 2025 Sewmini Fernando. All rights reserved. | Built with HTML & CSS</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
